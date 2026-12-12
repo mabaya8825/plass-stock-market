@@ -1,1 +1,5 @@
 # plass-stock-market
+
+## Report regeneration standard
+
+Every time `all_combinations.csv` is regenerated in `G:\My Drive\PLASS Stock Market\spreadsheet`, also generate `portfolio_rankings.csv` using `generate_portfolio_rankings.py`. Keep filenames stable; retain original CSV fields. The compact file includes Portfolio ID (P), Period, Sector, Cap, Variable, Ranking, Gain = Total (L) minus Starting capital (I), Return on Cost Basis (AF), and four precomputed ranks: Dollar Gain, Percentage Gain, Dollar Loss, Percentage Loss. Largest gains and most negative losses rank first; ties use Portfolio ID; nonqualifying ranks remain blank and invalid portfolios are excluded. Match P to `Individual Portfolio/portfolio<ID>.png`, never the comparative reports. Include generation timestamps in newly rendered images. Fetch only the requested image; refresh the compact ranks alongside the raw report exports so the app need not fetch the larger master CSV. Maintain the independent PLASS Stock Market GitHub Pages PWA identity.
