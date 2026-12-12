@@ -1,0 +1,24 @@
+{
+  "id": "/plass-stock-market/",
+  "name": "PLASS Stock Market",
+  "short_name": "PLASS Stock Market",
+  "start_url": "/plass-stock-market/",
+  "scope": "/plass-stock-market/",
+  "display": "standalone",
+  "background_color": "#f4f7f4",
+  "theme_color": "#335749",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
