@@ -146,4 +146,11 @@ function open(){if(document.fullscreenElement)document.exitFullscreen().catch(()
 function position(){board.style.setProperty('--pb-top',Math.max(0,header?.getBoundingClientRect().bottom||0)+'px')}
 window.addEventListener('resize',position);menu.addEventListener('click',e=>{if(e.target.closest('button')&&e.target.closest('button')!==tab&&!board.hidden)close()},true);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!board.hidden)close()});
 })();
-</script></body></html>
+</script></body><style id="plass-hamburger-contrast">/* PLASS standard: hamburger is exempt from outline buttons. */
+body header button#menu{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;background:#426b59!important;color:#fff!important;border:1px solid #b9d0c3!important;border-radius:8px!important;font-size:0!important;visibility:visible!important;opacity:1!important;}
+body header button#menu svg{display:none!important;}
+body header button#menu::before{content:"";display:block;width:22px;height:2px;background:#fff;border-radius:2px;box-shadow:0 -7px 0 #fff,0 7px 0 #fff;}
+body header button#menu:hover{background:#527c69!important;}
+body header button#menu:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+</style>
+</html>
