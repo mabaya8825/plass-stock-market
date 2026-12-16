@@ -10,7 +10,7 @@ function button(t,f,cls){const b=el('button',t,cls);b.type='button';b.onclick=f;
 function article(t){const a=el('article');a.append(el('h2',t));main.append(a);return a}
 function link(t,u){const a=el('a',t,t==='Download Video'?'download-text':'action');a.href=u;return a}
 function drawer(open){$('drawer').hidden=$('shade').hidden=!open;$('menu').setAttribute('aria-expanded',String(open))}
-$('menu').onclick=()=>drawer(true);$('shade').onclick=()=>drawer(false);const menuButtons=pages.map((p,i)=>{const b=button(p,()=>show(i));$('drawer').append(b);return b});
+$('menu').onclick=()=>drawer(true);$('shade').onclick=()=>drawer(false);const menuButtons=pages.map((p,i)=>{const b=button(p,()=>show(i));$('drawer').append(b);return b});const geoButton=button('Corporate Geography',()=>{location.href='./geography/'});$('drawer').insertBefore(geoButton,menuButtons[6]);
 async function list(id){let files=[],token;do{let p=new URLSearchParams({key:KEY,q:"'"+id+"' in parents and trashed = false",pageSize:'1000',fields:'nextPageToken,files(id,name,mimeType,modifiedTime,resourceKey,size)',orderBy:'name'});if(token)p.set('pageToken',token);let r;for(let attempt=0;attempt<3;attempt++){try{r=await fetch('https://www.googleapis.com/drive/v3/files?'+p,{cache:'no-store'});if(r.ok||![429,500,502,503,504].includes(r.status))break}catch(e){if(attempt===2)throw e}await new Promise(resolve=>setTimeout(resolve,500*(attempt+1)))}if(!r.ok)throw Error('Google Drive access failed ('+r.status+'). Verify the report folder is shared for viewing.');let d=await r.json();files.push(...(d.files||[]));token=d.nextPageToken}while(token);return files}
 function media(f){return 'https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(f.id)+'?alt=media&key='+encodeURIComponent(KEY)}
 
